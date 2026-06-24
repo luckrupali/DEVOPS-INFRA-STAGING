@@ -15,15 +15,16 @@ terraform {
       version = "~> 2.0"
     }
   }
+
+  backend "s3" {
+    bucket         = "devops-infra-staging-tfstate"
+    key            = "staging/terraform.tfstate"
+    region         = "ap-south-1"
+    encrypt        = true
+    dynamodb_table = "terraform-state-lock"
+  }
 }
 
 provider "aws" {
   region = var.aws_region
-
-  retry_mode  = "standard"
-  max_retries = 3
-
-  endpoints {
-    sts = "https://sts.amazonaws.com"
-  }
 }
